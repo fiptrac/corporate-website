@@ -1150,21 +1150,37 @@ function formatearFecha(fecha){
 
 
 
-function inscribirse(nombre, precioMXN, precioUSD){
-  cursoActual = nombre;
 
-  document.getElementById("cursoTitulo").innerText = nombre;
-  document.querySelector('input[name="curso"]').value = nombre;
+function inscribirse(nombre, precioMXN, precioUSD) {
 
+  // LIMPIAR EL NOMBRE DEL CURSO
+  const nombreLimpio = String(nombre ?? "")
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/&nbsp;|&#160;|&#xA0;|&#x20;/gi, " ")
+    .replace(/[\r\n\u2028\u2029]+/g, " ")
+    .replace(/[\u200B\u200C\u200D\uFEFF]/g, "")
+    .replace(/\u00A0/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 
+  // Guardar nombre limpio
+  cursoActual = nombreLimpio;
+
+  // Mostrar nombre del curso
+  document.getElementById("cursoTitulo").innerText = nombreLimpio;
+
+  document.querySelector('input[name="curso"]').value = nombreLimpio;
+
+  // Mostrar precios
   document.getElementById("precioCurso").innerHTML = `
     💰 Precio del curso + IVA<br>
     <b>MXN:</b> $${precioMXN} &nbsp; | &nbsp;
     <b>USD:</b> $${precioUSD}
   `;
 
+  // ABRIR FORMULARIO
   document.getElementById("popup").style.display = "flex";
-document.body.classList.add("popup-open");
+  document.body.classList.add("popup-open");
 
 }
 
