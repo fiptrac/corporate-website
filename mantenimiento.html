@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Estamos trabajando | FIPTRAC</title>
+
+  <link rel="icon" type="image/png" href="assets/images/icono.png?v=2">
+  <link rel="apple-touch-icon" href="assets/images/icono.png">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <style>
+    :root {
+      --azul: #003A70;
+      --azul-claro: #07569a;
+      --gris: #64748b;
+      --fondo: #f4f7fb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: var(--fondo);
+      color: #263445;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAVBAR */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 999;
+      background: rgba(255,255,255,0.96);
+      transition: transform .28s ease, box-shadow .3s ease;
+    }
+
+    header.scrolled {
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 12px rgba(0,0,0,.10);
+    }
+
+    header.nav-hide {
+      transform: translateY(-110%);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .menu {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .menu a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--azul);
+      padding: 6px 8px;
+      border-radius: 8px;
+      transition: background .18s, color .18s;
+    }
+
+    .menu a:hover {
+      background: rgba(0,58,112,.08);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      margin-left: auto;
+      border: none;
+      background: transparent;
+    }
+
+    .hamburger span {
+      width: 28px;
+      height: 3px;
+      background: var(--azul);
+      border-radius: 3px;
+      display: block;
+    }
+
+    @media(max-width:850px) {
+      .menu {
+        position: absolute;
+        top: 100%;
+        right: 12px;
+        background: white;
+        width: 220px;
+        padding: 16px;
+        border-radius: 12px;
+        box-shadow: 0 8px 26px rgba(0,0,0,.12);
+        flex-direction: column;
+        gap: 12px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-6px);
+        transition: opacity .28s, transform .28s;
+      }
+
+      .menu.show {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-container {
+        justify-content: flex-end;
+      }
+    }
+
+    /* CONTENIDO PRINCIPAL */
+
+    .maintenance {
+      min-height: 82vh;
+      padding: 125px 20px 65px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(0,58,112,.07), transparent 28%),
+        radial-gradient(circle at 85% 80%, rgba(0,100,180,.07), transparent 28%),
+        var(--fondo);
+    }
+
+    .maintenance-content {
+      max-width: 760px;
+      width: 100%;
+      margin: auto;
+      background: #fff;
+      padding: 55px 45px;
+      border-radius: 24px;
+      box-shadow: 0 15px 45px rgba(0,58,112,.09);
+      border: 1px solid rgba(0,58,112,.07);
+    }
+
+    /* ILUSTRACIÓN */
+
+    .illustration {
+      width: 145px;
+      height: 145px;
+      margin: 0 auto 28px;
+      border-radius: 50%;
+      background: #eaf3fb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .illustration svg {
+      width: 82px;
+      height: 82px;
+      stroke: var(--azul);
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .sparkle {
+      position: absolute;
+      color: #e6a23c;
+      font-size: 25px;
+      animation: brillo 2s infinite ease-in-out;
+    }
+
+    .sparkle.one {
+      top: 15px;
+      right: 12px;
+    }
+
+    .sparkle.two {
+      bottom: 17px;
+      left: 12px;
+      animation-delay: .8s;
+    }
+
+    @keyframes brillo {
+      0%, 100% { opacity: .45; transform: scale(.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .maintenance h1 {
+      color: var(--azul);
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0 0 18px;
+    }
+
+    .maintenance h2 {
+      color: #34465a;
+      font-size: 19px;
+      font-weight: 600;
+      margin: 0 0 15px;
+    }
+
+    .maintenance p {
+      color: var(--gris);
+      font-size: 16px;
+      line-height: 1.8;
+      margin: 0 auto 18px;
+      max-width: 590px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: #edf5fc;
+      color: var(--azul);
+      padding: 10px 17px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 10px 0 25px;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #e6a23c;
+      animation: pulso 1.5s infinite;
+    }
+
+    @keyframes pulso {
+      0% { box-shadow: 0 0 0 0 rgba(230,162,60,.5); }
+      70% { box-shadow: 0 0 0 8px rgba(230,162,60,0); }
+      100% { box-shadow: 0 0 0 0 rgba(230,162,60,0); }
+    }
+
+    .btn-inicio {
+      display: inline-block;
+      padding: 14px 28px;
+      background: var(--azul);
+      color: white;
+      text-decoration: none;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all .25s ease;
+      margin-top: 8px;
+    }
+
+    .btn-inicio:hover {
+      background: var(--azul-claro);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 18px rgba(0,58,112,.2);
+    }
+
+    .footer-note {
+      margin-top: 28px !important;
+      font-size: 13px !important;
+      color: #8995a3 !important;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:600px) {
+      .maintenance {
+        min-height: 80vh;
+        padding: 110px 15px 45px;
+      }
+
+      .maintenance-content {
+        padding: 38px 22px;
+        border-radius: 18px;
+      }
+
+      .illustration {
+        width: 120px;
+        height: 120px;
+      }
+
+      .illustration svg {
+        width: 68px;
+        height: 68px;
+      }
+
+      .maintenance h2 {
+        font-size: 17px;
+      }
+
+      .maintenance p {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="nav">
+    <div class="nav-container">
+
+      <nav class="menu" id="menu">
+        <a href="index.html">Inicio</a>
+        <a href="cursos.html">Cursos</a>
+        <a href="certificaciones.html">Certificaciones</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="laboratorios.html">Laboratorios</a>
+        <a href="directorio.html">Empresas</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- MENSAJE DE MANTENIMIENTO -->
+  <main class="maintenance">
+
+    <section class="maintenance-content">
+
+      <div class="illustration" aria-hidden="true">
+
+        <svg viewBox="0 0 100 100">
+          <rect x="22" y="25" width="56" height="48" rx="7"/>
+          <path d="M35 40h30"/>
+          <path d="M35 49h20"/>
+          <path d="M35 58h13"/>
+          <path d="M50 73v8"/>
+          <path d="M39 81h22"/>
+          <path d="M68 18l4-7"/>
+          <path d="M79 28l8-2"/>
+        </svg>
+
+        <span class="sparkle one">✦</span>
+        <span class="sparkle two">✧</span>
+
+      </div>
+
+      <div class="status">
+        <span class="status-dot"></span>
+        Estamos trabajando en esta sección
+      </div>
+
+      <h1>¡Estamos preparando algo para ti!</h1>
+
+      <h2>Muy pronto encontrarás novedades aquí.</h2>
+
+      <p>
+        Actualmente estamos trabajando para mejorar esta sección
+        y ofrecerte una experiencia más completa, práctica y útil.
+      </p>
+
+      <p>
+        Queremos brindarte contenido y herramientas de calidad,
+        por eso estamos preparando cada detalle.
+        ¡Gracias por tu paciencia y por ser parte de FIPTRAC!
+      </p>
+
+      <a href="index.html" class="btn-inicio">
+        Volver al inicio
+      </a>
+
+      <p class="footer-note">
+        Seguimos trabajando para impulsar tu desarrollo profesional.
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <div id="footer-container"></div>
+
+  <script>
+    // MENÚ MÓVIL
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('menu').classList.toggle('show');
+    });
+
+    // NAVBAR
+    (function() {
+      const header = document.querySelector('header');
+      let lastScroll = 0;
+
+      window.addEventListener('scroll', () => {
+        const current = window.pageYOffset ||
+                        document.documentElement.scrollTop;
+
+        if (current > 30) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+
+        if (current > lastScroll && current > 120) {
+          header.classList.add('nav-hide');
+        } else {
+          header.classList.remove('nav-hide');
+        }
+
+        lastScroll = current <= 0 ? 0 : current;
+      }, { passive: true });
+    })();
+
+    // FOOTER
+    fetch("footer.html")
+      .then(response => {
+        if (!response.ok) throw new Error("No se pudo cargar el footer");
+        return response.text();
+      })
+      .then(data => {
+        document.getElementById("footer-container").innerHTML = data;
+      })
+      .catch(() => {
+        console.warn("No fue posible cargar el footer.");
+      });
+  </script>
+
+</body>
+</html>
