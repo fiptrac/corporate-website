@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Eventos | FIPTRAC</title>
+<title>Certificaciones | FIPTRAC</title>
 
 <link rel="icon" type="image/png" href="assets/images/icono.png?v=2">
 
@@ -17,14 +17,11 @@
 
 <!-- ============================== STYLES ============================== -->
 
-
 <style>
 body{font-family:Montserrat,sans-serif;background:#f4f6f8;margin:0}
 .eventos{max-width:1200px;margin:20px auto 80px;padding:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
-.card{background:#fff;border-radius:18px;box-shadow:0 8px 22px rgba(0,0,0,.1);overflow:hidden;text-align:center;transition:transform .25s ease,box-shadow .25s ease}
-.card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,0,0,.16)}
-.card img{width:100%;height:180px;object-fit:cover}
+.card{background:#fff;border-radius:18px;box-shadow:0 8px 22px rgba(0,0,0,.1);overflow:hidden;text-align:center}
 .card-body{
   padding:22px;
   display:flex;
@@ -37,29 +34,21 @@ body{font-family:Montserrat,sans-serif;background:#f4f6f8;margin:0}
   color:#003A70;
   font-size:18px;
   line-height:1.25;
-  min-height: 45px;          /* 👈 altura reservada */
+  min-height: 175px;          /* 👈 altura reservada */
   display:flex;              /* 👇 centra vertical */
   align-items:center;
   justify-content:center;
   text-align:center;
   margin:0 0 10px 0;
 }
-  
-.card p{
-  margin: auto;
-  color: #333;
-  min-height: 40px;  
+
+.btn{padding:10px 18px;border-radius:10px;background:#003A70;color:#fff;border:none;cursor:pointer}
+.btn:hover{background:#002b55}
+  .btn{
+  text-decoration:none;
 }
-  
-.btn-group{
-  display: flex;
-  gap: 12px;
-  margin-top: auto;
-  padding: 10px 0px 0px 0px;
-}
-  
-.btn{padding:10px 18px;border-radius:10px;background:#003A70;color:#fff;text-decoration:none;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
-.btn:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.25);background:#002b55}
+
+
 
 button.btn {
 border: none;
@@ -359,28 +348,45 @@ transition: transform .28s ease;
 .fade-item img.img-3 { width:260px; }
 .fade-item img.img-4 { max-width: 83vw; }
 }
-
-
-
-/* ================= POPUP ESTILO FIPTRAC ================= */
-
-.popup-card form{
-  display:flex;
-  flex-direction:column;
-  flex:1;
-  min-height:0;
-}
-
-
-
-.popup-body{
-  flex:1;
-  overflow-y:auto;
-  min-height:0;
-}
-
-
   
+      /* ===========================
+     LOGOS DE ALIADOS (HERO)
+  =========================== */
+  .aliados-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+    flex-wrap: nowrap;
+    padding: 30px 10px 0px 10px;
+  }
+  
+  .aliados-logos img {
+    height: 120px;        /* controla el tamaño */
+    width: auto;
+    filter: drop-shadow(0 6px 18px rgba(0,0,0,0.35));
+    transition: transform .25s ease, opacity .25s ease;
+  }
+  
+  /* efecto sutil */
+  .aliados-logos img:hover {
+    transform: scale(1.15);
+    /*opacity: 0.95;*/
+  }
+  
+  /* Responsive */
+  @media (max-width: 700px) {
+    .aliados-logos {
+      gap: 16px;
+      flex-wrap: wrap;   /* en móvil pueden bajar a 2x2 */
+    }
+  
+    .aliados-logos img {
+      height: 55px;
+    }
+  }
+  
+
 .popup{
 display:none;
 position:fixed;
@@ -390,24 +396,36 @@ backdrop-filter: blur(3px);
 align-items:center;
 justify-content:center;
 z-index:9999;
-overflow-y:auto;
-padding:20px 10px;
 }
 
-
 .popup-card{
-background:#fff;
-width:92%;
-max-width:560px;
-border-radius:20px;
-padding:32px 28px 28px;
-box-shadow:0 20px 50px rgba(0,0,0,0.35);
-animation:popupIn .35s ease;
-position:relative;
-max-height:90vh;
-overflow:hidden;
-display:flex;
-flex-direction:column;
+  background:#fff;
+  width:92%;
+  max-width:520px;
+  max-height:90vh;      /* 👈 nunca sale de pantalla */
+  border-radius:20px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.35);
+  display:flex;
+  flex-direction:column;
+  animation:popupIn .35s ease;
+  position:relative;
+}
+
+.popup-header{
+  padding:26px 26px 14px;
+  border-bottom:1px solid #eee;
+  flex-shrink:0;
+}
+
+.popup-content{
+  padding:20px 26px 26px;
+  overflow-y:auto;     /* 👈 scroll aquí */
+  flex:1;
+}
+
+body.popup-open{
+  overflow:hidden;
+  height:100vh;
 }
 
 
@@ -422,14 +440,6 @@ text-align:center;
 color:#003A70;
 margin-bottom:14px;
 font-size:22px;
-}
-
-.popup label{
-font-size:13px;
-font-weight:600;
-color:#444;
-margin-top:10px;
-display:block;
 }
 
 .popup input,
@@ -449,6 +459,23 @@ border-color:#003A70;
 box-shadow:0 0 0 2px rgba(0,58,112,0.12);
 }
 
+  
+[data-uppercase]{
+  text-transform: uppercase;
+}
+
+  
+.popup-close{
+  position:absolute;
+  top:16px;
+  right:18px;
+  background:none;
+  border:none;
+  font-size:22px;
+  cursor:pointer;
+}
+
+
 .popup button.btn{
 margin-top:18px;
 width:100%;
@@ -457,13 +484,66 @@ font-size:16px;
 border-radius:12px;
 }
 
-/* Botón cerrar */
-.close-btn{
-position:absolute;
-top:14px;
-right:18px;
-font-size:22px;
-cursor:pointer;
+.popup label{font-size:13px;font-weight:600;margin-top:10px;display:block}
+.popup input,.popup select{
+width:100%;padding:10px;margin-top:6px;
+border-radius:8px;border:1px solid #ccc
+}
+
+
+.card{
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 14px 30px rgba(0,0,0,.16);
+}
+
+.card-body{
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.card p{
+  margin: auto;
+  color: #333;
+  min-height: 30px;
+}
+
+.btn-group{
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+  padding: 10px 0px 0px 0px;
+}
+
+.btn{
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    background .25s ease;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 18px rgba(0,0,0,.25);
+}
+
+#camposFactura {
+    padding: 14px;
+    background: #f4f6f8;
+    border-radius: 10px;
+    border: 1px dashed #ccc;
+    margin: 10px 0px;
+}
+
+#camposDC3{
+  padding:14px;
+  background:#f4f6f8;
+  border-radius:10px;
+  border:1px dashed #ccc;
 }
 
 .btn.loading{
@@ -472,26 +552,15 @@ cursor:pointer;
   pointer-events:none;
   box-shadow:none !important;
   transform:none !important;
-}
-
-  #camposFactura {
-    padding: 14px;
-    background: #f4f6f8;
-    border-radius: 10px;
-    border: 1px dashed #ccc;
-    margin: 10px 0px;
-}
+} 
   
 </style>
 </head>
 
-
-
-<!-- ============================== BODY ============================== -->
-
-
 <body>
 
+
+  
 
 <!-- NAVBAR -->
 <header class="nav">
@@ -531,7 +600,11 @@ cursor:pointer;
 <!-- Cada .fade-item puede ser texto o imagen. 
         Si contiene <img>, añade además la clase img-1/2/3/4 según corresponda. -->
 <div class="fade-item active" id="fade1">
-<span class="slide-text">✔ Cursos 100 % en español</span>
+  <div class="aliados-logos">
+    <img src="assets/images/aliados_logos/nfpa.png" alt="Aliado 2">
+    <img src="assets/images/aliados_logos/A5.png" alt="Aliado 3">
+    <img src="assets/images/aliados_logos/A24.png" alt="Aliado 4">
+  </div>
 </div>
 
 <div class="fade-item" id="fade2">
@@ -551,51 +624,46 @@ cursor:pointer;
 </section>
 
 
-<!-- EVENOTS -->
+<!-- EVENOTS Y CURSOS -->
 <section class="eventos">
 
 <div class="intro-eventos">
 <h1 style="text-align:center;color:#003A70">Formación especializada que marca la diferencia</h1>
 
 <p>
-Nuestros <strong>eventos gratuitos</strong> están dirigidos a profesionales del sector
-que buscan <strong>actualización, networking y contacto directo con nuevas tecnologías</strong>
-en sistemas contra incendio, mediante ponencias, demostraciones técnicas
-y actividades especializadas sin costo.
+Nuestros <strong>programas de certificación</strong> están orientados a profesionales
+que desean <strong>respaldar oficialmente sus conocimientos</strong>
+en sistemas contra incendio, cumpliendo con estándares técnicos,
+normativas vigentes y requisitos del sector industrial.
 </p>
 
-<!-- BLOQUE DESTACADO TIPO EVENTOS -->
+<!-- BLOQUE DESTACADO TIPO CERTIFICADOS -->
 <div class="eventos-highlights">
 
   <div class="eventos-highlight-item">
-    <i class="fa-solid fa-user-gear"></i>
-    <h4>Demostraciones técnicas reales</h4>
+    <i class="fa-solid fa-certificate"></i>
+    <h4>Certificación especializada</h4>
     <p>
-      Nuestros eventos incluyen
-      <strong>demostraciones practicas</strong> de
-      equipos, tecnología y soluciones
-      en sistemas contra incendios
-      avalados por la marca.
+      Programas diseñados para <strong>validar conocimientos técnicos</strong> en sistemas contra incendio,
+      alineados con estándares, normativas vigentes y mejores prácticas del sector.
     </p>
   </div>
 
   <div class="eventos-highlight-item">
-    <i class="fa-solid fa-arrows-to-circle"></i>
-    <h4>Enfoque práctico y aplicado</h4>
+    <i class="fa-solid fa-clipboard-check"></i>
+    <h4>Evaluación y cumplimiento</h4>
     <p>
-      Cada evento está orientado a la <strong>aplicación práctica</strong>
-      del conocimiento, permitiendo conocer procesos,
-      buenas prácticas y nuevas tecnologías.
+      Cada certificación integra <strong>evaluaciones técnicas</strong> que garantizan el dominio de competencias clave
+      exigidas en el <strong>desempeño profesional</strong> del campo técnico.
     </p>
   </div>
 
   <div class="eventos-highlight-item">
-    <i class="fa-solid fa-users"></i>
-    <h4>Acceso gratuito y networking</h4>
+    <i class="fa-solid fa-award"></i>
+    <h4>Reconocimiento profesional</h4>
     <p>
-      Nuestros <strong>eventos son completamente gratuitos</strong>
-      y fomentan el <strong>intercambio de experiencias</strong>
-      y la conexión entre profesionales del sector.
+      <strong>Certificaciones oficiales</strong> emitidas directamente por marcas de fábrica,
+      con <strong>validez y respaldo</strong> dentro del sector especializado.
     </p>
   </div>
 
@@ -603,10 +671,10 @@ y actividades especializadas sin costo.
 
 <!-- FIN BLOQUE -->
 
-<h2>Consulta los eventos programados para el 2027</h2>
+<h2>Consulta las certificaciones programadas para el 2027</h2>
 </div>
 
-<div id="loaderEventos" style="
+<div id="loaderCertificaciones" style="
   display:flex;
   justify-content:center;
   align-items:center;
@@ -615,11 +683,13 @@ y actividades especializadas sin costo.
   font-weight:600;
   color:#003A70;
 ">
-  ⏳ Cargando eventos disponibles…
+  ⏳ Cargando certificaciones disponibles…
 </div>
 
+  
 <div class="grid" id="grid"></div>
 </section>
+
 
 
 <!-- STICKY CURSOS -->
@@ -640,100 +710,199 @@ y actividades especializadas sin costo.
     transform: translateY(-20px); /* empieza ligeramente arriba */
     transition: opacity 0.35s ease, transform 0.35s ease;
 ">
-  EVENTOS
+  CERTIFICACIONES
 </div>
   
 
-<!-- POPUP FORM -->
+<!-- POPUP -->
 <div class="popup" id="popup">
 <div class="popup-card">
-<form id="form">
-  <input type="hidden" name="factura" value="Sí">
+
+<button class="popup-close" onclick="cerrarPopup()">✕</button>
+
+<div class="popup-header">
+  <h3 id="cursoTitulo"></h3>
+
+  <div id="precioCurso"
+    style="
+      margin:14px 0;
+      padding:12px;
+      background:#f4f6f8;
+      border-radius:10px;
+      text-align:center;
+      font-size:16px;
+      color:#003A70;
+      font-weight:600;
+    ">
+  </div>
+</div> 
+
+<div class="popup-content">
+  <form id="form" method="POST" onsubmit="return false;">
+
+<input type="hidden" name="curso">
+<input type="hidden" name="factura" value="Sí">
 
 
-<button type="button" id="closePopup"
-style="
-       position:absolute;
-       top:14px;
-       right:18px;
-       background:none;
-       border:none;
-       font-size:22px;
-       cursor:pointer;
-     "
-aria-label="Cerrar formulario">✕</button>
+<label>Nombre completo</label>
+<input name="nombre" data-uppercase required>
 
-<h3 id="cursoTitulo"></h3>
-  <div class="popup-body">
+<label>Puesto / Cargo</label>
+<input name="puesto_cargo" required>
 
-<input type="email" name="correo" placeholder="Correo" required>
-<input type="text" name="nombre" placeholder="NOMBRE COMPLETO" required oninput="this.value=this.value.toUpperCase()">
-<input type="text" name="puesto" placeholder="Puesto o cargo" required oninput="this.value=this.value.toUpperCase()">
-<input type="tel" name="celular" placeholder="Celular (10 dígitos)" pattern="[0-9]{10}" required>
 
+
+
+<label>Correo</label>
+<input 
+  type="email"
+  name="correo"
+  required
+  placeholder="correo@ejemplo.com">
+
+
+<label>Teléfono</label>
+<input
+  name="telefono"
+  inputmode="numeric"
+  pattern="[0-9]{10}"
+  maxlength="10"
+  placeholder="10 dígitos"
+  required>
+
+
+    <!-- ¿Cómo se enteró? -->
 <label>¿Cómo se enteró?</label>
-<select name="medio" required>
-<option value="Búsqueda Web">Búsqueda Web</option>
-<option value="Correo">Correo</option>
-<option value="Facebook">Facebook</option>
-<option value="Instagram">Instagram</option>
-<option value="LinkedIn">LinkedIn</option>
-<option value="Recomendación">Recomendación</option>
-<option value="Otro">Otro</option>
+<select name="vinculacion" required>
+  <option value="">Selecciona una opción</option>
+  <option>Búsqueda Web</option>
+  <option>Correo</option>
+  <option>Facebook</option>
+  <option>Instagram</option>
+  <option>LinkedIn</option>
+  <option>Recomendación</option>
+  <option>Otro</option>
+</select>
+
+<!-- Talla de playera -->
+<label>Talla de playera</label>
+<select name="talla" required>
+  <option value="">Selecciona una talla</option>
+  <option>Chica</option>
+  <option>Mediana</option>
+  <option>Grande</option>
+  <option>Extra Grande</option>
+</select>
+
+<!-- Forma de pago -->
+<label>Forma de pago</label>
+<select name="forma_de_pago" required>
+  <option value="">Selecciona forma de pago</option>
+  <option>
+    Transferencia electrónica de fondos (USD o MXN)
+  </option>
+  <option>
+    EVO Payments (Tarjeta de crédito o débito VISA o MASTERCARD)
+  </option>
 </select>
 
 
+
 <label>País</label>
-<input name="pais" required oninput="this.value=this.value.toUpperCase()">
+<input name="pais" data-uppercase required>
 
 <label>Datos fiscales</label>
 
 <div id="camposFactura" style="margin-top:10px">
 
   <label>Razón social</label>
-  <input name="razon_social" required oninput="this.value=this.value.toUpperCase()">
+  <input name="razon_social" data-uppercase required>
 
   <label>RFC</label>
-  <input name="rfc_ruc_rnc" required oninput="this.value=this.value.toUpperCase()">
+  <input name="rfc_ruc_rnc" data-uppercase required>
 
   <label>Domicilio fiscal</label>
-  <input name="domicilio_fiscal" required oninput="this.value=this.value.toUpperCase()">
+  <input name="domicilio_fiscal" required>
 
   <label>Código postal</label>
-  <input name="codigo_postal" required oninput="this.value=this.value.toUpperCase()">
+  <input name="codigo_postal" required>
 
+  <label>Uso del comprobante fiscal</label>
+  <select name="uso_del_comprobante_fiscal" required>
+    <option value="">Selecciona una opción</option>
+    <option>GASTOS EN GENERAL</option>
+    <option>POR DEFINIR</option>
+  </select>
 
 </div>
 
-<div id="cupoEvento"
-style="
-  margin-top:14px;
-  padding:12px;
-  background:#f4f6f8;
-  border-radius:10px;
-  text-align:center;
-  font-size:16px;
-  color:#003A70;
-  font-weight:600;
+
+
+<!-- Servicio de Traslados -->
+<label>Servicio de traslados</label>
+<input type="text" name="traslados" id="trasladosInput" placeholder="Selecciona una opción" readonly  required style="cursor:pointer;">
+
+<!-- POPUP DE SELECCIÓN ESTÉTICO -->
+<div id="popupTraslados" style="
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.55);
+    backdrop-filter:blur(3px);
+    align-items:center;
+    justify-content:center;
+    z-index:10000;
 ">
+  <div style="
+      background:#fff;
+      border-radius:20px;
+      max-width:500px;
+      width:90%;
+      padding:20px;
+      max-height:80vh;
+      overflow-y:auto;
+      box-shadow:0 20px 50px rgba(0,0,0,0.35);
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+  ">
+    <h3 style="text-align:center; color:#003A70; margin-bottom:14px;">Selecciona el servicio de traslados</h3>
+
+    <small style="font-weight:400;color:#666;font-size:12px;">
+      Este servicio es SIN NINGUN COSTO SIEMPRE Y CUANDO ESTEN DENTRO DE LOS HORARIOS Y DIAS ESTABLECIDOS, en caso de NO coincidir, los traslados corren por cuenta de los participantes.
+    </small>
+
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <button type="button" class="btnOpcion" data-value="A – Traslado completo" style="text-align:left; padding:12px; border-radius:10px; border:1px solid #ccc; background:#f4f6f8; cursor:pointer;">
+        <b>A –</b> Requiero traslados AEROPUERTO AICM-HOTEL-FIPTRAC-AEROPUERTO Y TRASLADOS HOTEL-FIPTRAC-HOTEL <i>*SOLO APLICA EN HOTEL SUGERIDO Y HORARIOS ESTABLECIDOS POR FIPTRAC*</i>
+      </button>
+      <button type="button" class="btnOpcion" data-value="B – Sin traslado" style="text-align:left; padding:12px; border-radius:10px; border:1px solid #ccc; background:#f4f6f8; cursor:pointer;">
+        <b>B –</b> Haré todos los traslados por mi cuenta
+      </button>
+      <button type="button" class="btnOpcion" data-value="C – Traslado hotel–FIPTRAC" style="text-align:left; padding:12px; border-radius:10px; border:1px solid #ccc; background:#f4f6f8; cursor:pointer;">
+        <b>C –</b> Requiero solo traslados Hotel-FIPTRAC Y FIPTRAC-Hotel <i>*SOLO APLICA PARA HUESPEDES EN HOTEL Y HORARIOS ESTABLECIDOS POR FIPTRAC*</i>
+      </button>
+    </div>
+
+    <button type="button" onclick="cerrarPopupTraslados()" style="margin-top:16px; width:100%; padding:12px; border:none; border-radius:12px; background:#003A70; color:#fff; font-weight:600; cursor:pointer;">Cancelar</button>
+  </div>
 </div>
 
-<p style="font-size:13px;text-align:center;color:#555;margin-top:6px">
-Después de solicitar su inscripción espere a recibir un correo con la confirmación para finalizar el proceso.
-</p>
 
 
-<button class="btn" type="submit">
-Solicitar inscripción
-</button>
 
-</div>
+<small style="font-weight:400;color:#666;font-size:12px;">
+  Selecciona el tipo de traslado que necesitas. Las opciones A y B aplican solo en horarios y hoteles establecidos por FIPTRAC.
+</small>
 
-<!-- <button class="btn">Solicitar inscripción</button> -->
+
+
+<button class="btn" type="submit">Enviar inscripción</button>
+
 </form>
 </div>
 </div>
-
+</div>
 
 
 <!-- ============================== SCRIPTS ============================== -->
@@ -799,7 +968,6 @@ document.querySelector('.hero').addEventListener('mouseleave', ()=> slideInterva
 </script>
 
 
-
 <script>
 /* ================= Sticky "CURSOS" ================= */
 const intro = document.querySelector(".intro-eventos");
@@ -820,266 +988,36 @@ const observer = new IntersectionObserver(([entry]) => {
 observer.observe(intro);
 
 </script>
+
   
-  
-  
-<!--  MENÚ DE TARJETAS  --> 
-<script>
-/* ================== CONFIG ================== */
-const API = "https://script.google.com/macros/s/AKfycbzWn8GqORceiampuCSavPUuKjFS407XuzlzMTqY9_hT2qYrMJ98s9mwIkmwIDJDV_8E/exec";
-let cursoActual = "";
-let cupoActual = 0;
-
-
-
-/* ================== CARGAR EVENTOS ================== */
-
-const loaderEventos = document.getElementById("loaderEventos");
-
-fetch(API)
-.then(r => r.json())
-.then(data => {
-
-  const grid = document.getElementById("grid");
-
-  loaderEventos.style.display = "none";
-  grid.innerHTML = "";
-
-  data.forEach(ev => {
-
-    const fecha = new Date(ev.FECHA)
-      .toLocaleDateString('es-MX', {
-        day: '2-digit',
-        month: 'long',
-        year: 'numeric'
-      });
-
-    const cupo = Number(ev.CUPO_DISPONIBLE) || 0;
-
-    // Empaquetar los datos de forma segura
-    const parametros = encodeURIComponent(JSON.stringify([
-      ev.NOMBRE ?? "",
-      ev.FECHA ?? "",
-      cupo
-    ]));
-
-    grid.innerHTML += `
-      <div class="card">
-        <div class="card-body">
-
-          <h3>${ev.NOMBRE}</h3>
-
-          <p>${ev.DESCRIPCIÓN}</p>
-
-          <p><b>Fecha:</b> ${fecha}</p>
-
-          <p><b>Duración:</b> ${ev.DURACION} hrs</p>
-
-          <p><b>Cupo disponible:</b> ${cupo}</p>
-
-          <div class="btn-group">
-
-            <a class="btn" href="${ev.ENLACE}" target="_blank">
-              Ver contenido
-            </a>
-
-            <button
-              type="button"
-              class="btn"
-              data-evento="${parametros}"
-              ${cupo <= 0
-                ? 'disabled style="background:#999;cursor:not-allowed"'
-                : ''}>
-
-              ${cupo <= 0 ? 'Cupo agotado' : 'Inscribirse'}
-
-            </button>
-
-          </div>
-        </div>
-      </div>
-    `;
-  });
-
-  // Detectar clics en los botones de inscripción
-  grid.addEventListener("click", function(e) {
-
-    const boton = e.target.closest("button[data-evento]");
-
-    if (!boton || boton.disabled) return;
-
-    const datos = JSON.parse(
-      decodeURIComponent(boton.dataset.evento)
-    );
-
-    inscribirse(datos[0], datos[1], datos[2]);
-
-  });
-
-})
-.catch(() => {
-  loaderEventos.innerText = "⚠️ No se pudieron cargar los eventos";
-});
-
-
-
-
-/* ================== ABRIR POPUP ================== */
-
-let fechaActual = "";
-
-function normalizarNombreEvento(nombre) {
-
-  return String(nombre ?? "")
-    .replace(/<br\s*\/?>/gi, " ")
-    .replace(/&nbsp;|&#160;|&#xA0;|&#x20;/gi, " ")
-    .replace(/[\r\n\u2028\u2029]+/g, " ")
-    .replace(/[\u200B\u200C\u200D\uFEFF]/g, "")
-    .replace(/\u00A0/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-}
-
-function inscribirse(nombre, fecha, cupo) {
-
-  if (Number(cupo) <= 0) return;
-
-  // Limpiar nombre del evento
-  const nombreLimpio = normalizarNombreEvento(nombre);
-
-  cursoActual = nombreLimpio;
-  fechaActual = fecha;
-  cupoActual = Number(cupo);
-
-  document.getElementById('cursoTitulo').innerText = nombreLimpio;
-
-  document.getElementById('cupoEvento').innerHTML =
-    cupoActual <= 5
-      ? `⚠️ <b>Últimos ${cupoActual} lugares disponibles</b>`
-      : `Cupo disponible: <b>${cupoActual} personas</b>`;
-
-  document.getElementById('popup').style.display = 'flex';
-
-  document.body.style.overflow = 'hidden';
-
-}
-
-
-
-
-/* ================== ENVIAR FORMULARIO ================== */
-const form = document.getElementById('form');
-
-form.addEventListener('submit', e => {
-  e.preventDefault();
-
-  const submitBtn = form.querySelector('button[type="submit"]');
-
-  // 🚫 evitar doble envío
-  if (submitBtn.classList.contains("loading")) return;
-
-  const data = Object.fromEntries(new FormData(form));
-  data.curso = cursoActual;
-  data.fecha_evento = fechaActual;
-
-
-  // 🔒 bloquear botón
-  submitBtn.classList.add("loading");
-  submitBtn.innerText = "Enviando inscripción…";
-
-  fetch(API, {
-    method: 'POST',
-    body: JSON.stringify(data)
-  })
-  .then(r => r.json())
-  .then(res => {
-
-    if(res.error === "CUPO_AGOTADO"){
-      alert("Este evento ya no tiene cupo disponible.");
-      cerrarPopup();
-      return;
-    }
-
-    alert("Inscripción registrada correctamente");
-    form.reset();
-    cerrarPopup();
-    location.reload();
-  })
-  .catch(()=>{
-    alert("Ocurrió un error, intenta nuevamente");
-  })
-  .finally(()=>{
-    submitBtn.classList.remove("loading");
-    submitBtn.innerText = "Solicitar inscripción";
-  });
-});
-
-</script>
-
-
-
-<!--  CERRAR FORM  --> 
-<script>
-const popup = document.getElementById('popup');
-const closeBtn = document.getElementById('closePopup');
-
-function cerrarPopup(){
-  popup.style.display = 'none';
-  document.body.style.overflow = 'auto';
-}
-
-
-// Click en botón ✕
-  closeBtn.addEventListener('click', cerrarPopup);
-
-// Click fuera del formulario
-popup.addEventListener('click', (e)=>{
-if(e.target === popup){
-      cerrarPopup();
-}
-});
-
-// Tecla ESC
-document.addEventListener('keydown', (e)=>{
-if(e.key === 'Escape'){
-      cerrarPopup();
-}
-});
-</script>
-
-
 <script>
 /* ================= POPUPS FOOTER ================= */
-
 function abrirPopup(id){
-const popup = document.getElementById(id);
-if(popup) popup.style.display = 'flex';
+  const popup = document.getElementById(id);
+  if(popup) popup.style.display = 'flex';
 }
 
 function cerrarPopup(id){
-const popup = document.getElementById(id);
-if(popup) popup.style.display = 'none';
+  const popup = document.getElementById(id);
+  if(popup) popup.style.display = 'none';
 }
 
 /* Cerrar con click fuera */
 document.addEventListener('click', e => {
-if(e.target.classList.contains('fiptrac-overlay')){
-e.target.style.display = 'none';
-}
+  if(e.target.classList.contains('fiptrac-overlay')){
+    e.target.style.display = 'none';
+  }
 });
 
 /* Cerrar con ESC */
 document.addEventListener('keydown', e => {
-if(e.key === 'Escape'){
-document
-.querySelectorAll('.fiptrac-overlay')
-.forEach(p => p.style.display = 'none');
-}
+  if(e.key === 'Escape'){
+    document
+      .querySelectorAll('.fiptrac-overlay')
+      .forEach(p => p.style.display = 'none');
+  }
 });
 </script>
-
-
 
 <!--  FOOTER  --> 
 <script src="https://kit.fontawesome.com/4ad8a5e1c2.js" crossorigin="anonymous"></script>
@@ -1088,12 +1026,281 @@ document
 
 <script>
 fetch("footer.html")
-.then(response => response.text())
-.then(data => {
-document.getElementById("footer-container").innerHTML = data;
+  .then(response => response.text())
+  .then(data => {
+    const footerContainer = document.getElementById("footer-container");
+    footerContainer.innerHTML = data;
+
+    // Reasignar onclick del botón de cierre del popup
+    const btnCerrar = footerContainer.querySelector(".fiptrac-close");
+    const popup = footerContainer.querySelector(".fiptrac-overlay");
+    if(btnCerrar && popup){
+      btnCerrar.addEventListener("click", ()=>{
+        popup.style.display = "none";
+        popup.setAttribute('aria-hidden','true');
+      });
+    }
+  });
+</script>
+
+
+
+
+
+
+  
+  
+<script>
+function validarCorreo(correo){
+  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return regex.test(correo);
+}
+
+function validarTelefono(tel){
+  return /^[0-9]{10}$/.test(tel);
+}
+</script>
+
+
+
+
+
+
+
+
+
+
+  
+<script>
+
+const trasladosInput = document.getElementById("trasladosInput");
+const popupTraslados = document.getElementById("popupTraslados");
+
+// Abrir popup al hacer clic en el input
+trasladosInput.addEventListener("click", () => {
+  popupTraslados.style.display = "flex";
+});
+
+// Cerrar popup
+function cerrarPopupTraslados(){
+  popupTraslados.style.display = "none";
+}
+
+// Seleccionar opción
+document.querySelectorAll("#popupTraslados .btnOpcion").forEach(btn => {
+  btn.addEventListener("click", () => {
+    trasladosInput.value = btn.dataset.value;
+    cerrarPopupTraslados();
+  });
 });
 </script>
 
+
+  
+  
+<script>
+const API = "https://script.google.com/macros/s/AKfycbwqcMjLsgdzAHYFggQfQ0saYW0rk3ftR8MbT973l0SyIqXEWvgSuDRX3e-mnvTcBsSG/exec";
+let cursoActual = "";
+
+const loader = document.getElementById("loaderCertificaciones");
+
+
+
+
+fetch(API)
+.then(r => r.json())
+.then(data => {
+  const grid = document.getElementById("grid");
+
+  loader.style.display = "none";
+  grid.innerHTML = "";
+
+  data.forEach(c => {
+    const datosCertificacion = encodeURIComponent(JSON.stringify([
+      c.NOMBRE ?? "",
+      c.PRECIO_MXN ?? "",
+      c.PRECIO_USD ?? ""
+    ]));
+
+    grid.innerHTML += `
+      <div class="card">
+        <div class="card-body">
+          <h3>${c.NOMBRE}</h3>
+
+          <p><b>Categoría:</b> ${c.CATEGORIA}</p>
+          <p><b>Inicio:</b> ${formatearFecha(c.INICIO)}</p>
+          <p><b>Término:</b> ${formatearFecha(c.TERMINO)}</p>
+          <p><b>Duración:</b> ${c["DURACION"]} hrs</p>
+
+          <div class="btn-group">
+            <a class="btn" href="${c.ENLACE}" target="_blank">
+              Ver contenido
+            </a>
+
+            <button
+              class="btn"
+              type="button"
+              data-certificacion="${datosCertificacion}">
+              Inscribirse
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+})
+.catch(() => {
+  loader.innerText = "⚠️ No se pudieron cargar las certificaciones";
+});
+
+
+
+  
+const grid = document.getElementById("grid");
+
+grid.addEventListener("click", function(e) {
+  const boton = e.target.closest("button[data-certificacion]");
+
+  if (!boton) return;
+
+  const datos = JSON.parse(
+    decodeURIComponent(boton.dataset.certificacion)
+  );
+
+  inscribirse(
+    datos[0],
+    datos[1],
+    datos[2]
+  );
+});
+
+
+
+
+function formatearFecha(fecha){
+  if(!fecha) return "";
+  const d = new Date(fecha);
+  return d.toLocaleDateString("es-MX",{
+    day:"2-digit",
+    month:"long",
+    year:"numeric"
+  });
+}
+
+
+
+
+function normalizarNombreCertificacion(nombre) {
+  return String(nombre ?? "")
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/&nbsp;|&#160;|&#xA0;/gi, " ")
+    .replace(/[\r\n\u2028\u2029]+/g, " ")
+    .replace(/[\u200B\u200C\u200D\uFEFF]/g, "")
+    .replace(/\u00A0/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function inscribirse(nombre, precioMXN, precioUSD) {
+  const nombreLimpio = normalizarNombreCertificacion(nombre);
+
+  cursoActual = nombreLimpio;
+
+  document.getElementById("cursoTitulo").innerText = nombreLimpio;
+  document.querySelector('input[name="curso"]').value = nombreLimpio;
+
+  document.getElementById("precioCurso").innerHTML = `
+    💰 Precio del curso + IVA<br>
+    <b>MXN:</b> $${precioMXN} &nbsp; | &nbsp;
+    <b>USD:</b> $${precioUSD}
+  `;
+
+  document.getElementById("popup").style.display = "flex";
+  document.body.classList.add("popup-open");
+}
+
+
+
+function cerrarPopup(){
+  document.getElementById("popup").style.display="none";
+  document.body.classList.remove("popup-open");
+}
+
+
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const form = e.target;
+
+// VALIDACIÓN HTML5
+if (!form.checkValidity()) {
+  form.reportValidity();
+  return;
+}
+
+  
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  // 🚫 evitar doble envío
+  if (submitBtn.classList.contains("loading")) return;
+
+  const data = Object.fromEntries(new FormData(form));
+
+  // VALIDACIONES
+  if(!validarCorreo(data.correo)){
+    alert("Correo electrónico no válido");
+    return;
+  }
+
+  if(!validarTelefono(data.telefono)){
+    alert("El teléfono debe tener 10 dígitos");
+    return;
+  }
+
+  if (!data.traslados) {
+  alert("Selecciona el servicio de traslados");
+  return;
+}
+
+ 
+  // valores automáticos
+  data.pago = "PENDIENTE";
+  data.factura = "OK";
+
+
+  // 🔒 bloquear botón
+  submitBtn.classList.add("loading");
+  submitBtn.innerText = "Enviando inscripción…";
+
+  fetch(API,{
+    method:"POST",
+    body:JSON.stringify(data)
+  })
+  .then(r => r.json())
+  .then(() => {
+    alert("Inscripción registrada correctamente");
+    form.reset();
+    cerrarPopup();
+  })
+  .catch(() => {
+    alert("Ocurrió un error, intenta nuevamente");
+  })
+  .finally(() => {
+    submitBtn.classList.remove("loading");
+    submitBtn.innerText = "Enviar inscripción";
+  });
+});
+
+
+</script>
+
+<script>
+document.querySelectorAll("[data-uppercase]").forEach(input => {
+  input.addEventListener("input", () => {
+    input.value = input.value.toUpperCase();
+  });
+});
+</script>
 
 </body>
 </html>
