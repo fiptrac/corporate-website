@@ -831,80 +831,140 @@ let cursoActual = "";
 let cupoActual = 0;
 
 
+
 /* ================== CARGAR EVENTOS ================== */
+
 const loaderEventos = document.getElementById("loaderEventos");
 
 fetch(API)
 .then(r => r.json())
 .then(data => {
-  const grid = document.getElementById('grid');
 
-  loaderEventos.style.display = "none"; // 👈 ocultar loader
-  grid.innerHTML = "";                  // 👈 evita duplicados
+  const grid = document.getElementById("grid");
+
+  loaderEventos.style.display = "none";
+  grid.innerHTML = "";
 
   data.forEach(ev => {
 
     const fecha = new Date(ev.FECHA)
       .toLocaleDateString('es-MX', {
-        day:'2-digit',
-        month:'long',
-        year:'numeric'
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
       });
+
+    const cupo = Number(ev.CUPO_DISPONIBLE) || 0;
+
+    // Empaquetar los datos de forma segura
+    const parametros = encodeURIComponent(JSON.stringify([
+      ev.NOMBRE ?? "",
+      ev.FECHA ?? "",
+      cupo
+    ]));
 
     grid.innerHTML += `
       <div class="card">
         <div class="card-body">
+
           <h3>${ev.NOMBRE}</h3>
+
           <p>${ev.DESCRIPCIÓN}</p>
+
           <p><b>Fecha:</b> ${fecha}</p>
+
           <p><b>Duración:</b> ${ev.DURACION} hrs</p>
-          <p><b>Cupo disponible:</b> ${ev.CUPO_DISPONIBLE}</p>
+
+          <p><b>Cupo disponible:</b> ${cupo}</p>
 
           <div class="btn-group">
+
             <a class="btn" href="${ev.ENLACE}" target="_blank">
               Ver contenido
             </a>
 
-            <button class="btn"
-              ${ev.CUPO_DISPONIBLE === 0
+            <button
+              type="button"
+              class="btn"
+              data-evento="${parametros}"
+              ${cupo <= 0
                 ? 'disabled style="background:#999;cursor:not-allowed"'
-                : ''}
-              onclick="inscribirse('${ev.NOMBRE}', '${ev.FECHA}', ${ev.CUPO_DISPONIBLE})"
->
-              ${ev.CUPO_DISPONIBLE === 0 ? 'Cupo agotado' : 'Inscribirse'}
+                : ''}>
+
+              ${cupo <= 0 ? 'Cupo agotado' : 'Inscribirse'}
+
             </button>
+
           </div>
         </div>
       </div>
     `;
   });
+
+  // Detectar clics en los botones de inscripción
+  grid.addEventListener("click", function(e) {
+
+    const boton = e.target.closest("button[data-evento]");
+
+    if (!boton || boton.disabled) return;
+
+    const datos = JSON.parse(
+      decodeURIComponent(boton.dataset.evento)
+    );
+
+    inscribirse(datos[0], datos[1], datos[2]);
+
+  });
+
 })
-.catch(()=>{
+.catch(() => {
   loaderEventos.innerText = "⚠️ No se pudieron cargar los eventos";
 });
 
 
+
+
 /* ================== ABRIR POPUP ================== */
+
 let fechaActual = "";
 
-function inscribirse(nombre, fecha, cupo){
+function normalizarNombreEvento(nombre) {
 
-  if(cupo <= 0) return;
+  return String(nombre ?? "")
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/&nbsp;|&#160;|&#xA0;|&#x20;/gi, " ")
+    .replace(/[\r\n\u2028\u2029]+/g, " ")
+    .replace(/[\u200B\u200C\u200D\uFEFF]/g, "")
+    .replace(/\u00A0/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 
-  cursoActual = nombre;
-  fechaActual = fecha;   // 👈 guardamos fecha real
-  cupoActual = cupo;
+}
 
-  document.getElementById('cursoTitulo').innerText = nombre;
+function inscribirse(nombre, fecha, cupo) {
+
+  if (Number(cupo) <= 0) return;
+
+  // Limpiar nombre del evento
+  const nombreLimpio = normalizarNombreEvento(nombre);
+
+  cursoActual = nombreLimpio;
+  fechaActual = fecha;
+  cupoActual = Number(cupo);
+
+  document.getElementById('cursoTitulo').innerText = nombreLimpio;
 
   document.getElementById('cupoEvento').innerHTML =
-    cupo <= 5
-      ? `⚠️ <b>Últimos ${cupo} lugares disponibles</b>`
-      : `Cupo disponible: <b>${cupo} personas</b>`;
+    cupoActual <= 5
+      ? `⚠️ <b>Últimos ${cupoActual} lugares disponibles</b>`
+      : `Cupo disponible: <b>${cupoActual} personas</b>`;
 
   document.getElementById('popup').style.display = 'flex';
+
   document.body.style.overflow = 'hidden';
+
 }
+
 
 
 
