@@ -1105,28 +1105,33 @@ fetch(API)
 
   loaderCursos.style.display = "none"; // 👈 ocultar loader
 
+
   data.forEach(c => {
+  
+    // Empaquetar los datos de forma segura
+    const parametros = encodeURIComponent(JSON.stringify([
+      c.NOMBRE ?? "",
+      c.PRECIO_MXN ?? "",
+      c.PRECIO_USD ?? ""
+    ]));
+  
     grid.innerHTML += `
       <div class="card">
         <div class="card-body">
           <h3>${c.NOMBRE}</h3>
-
+  
           <p><b>Categoría:</b> ${c.CATEGORIA}</p>
           <p><b>Inicio:</b> ${formatearFecha(c.INICIO)}</p>
           <p><b>Término:</b> ${formatearFecha(c.TERMINO)}</p>
-          <p><b>Duración:</b> ${c["DURACION"]} hrs</p>
-
+          <p><b>Duración:</b> ${c.DURACION} hrs</p>
+  
           <div class="btn-group">
             <a class="btn" href="${c.ENLACE}" target="_blank">
               Ver contenido
             </a>
-
+  
             <button class="btn"
-              onclick="inscribirse(
-                '${c.NOMBRE}',
-                '${c.PRECIO_MXN}',
-                '${c.PRECIO_USD}'
-              )">
+              onclick="inscribirseSeguro('${parametros}')">
               Inscribirse
             </button>
           </div>
@@ -1134,6 +1139,7 @@ fetch(API)
       </div>
     `;
   });
+
 });
 
 
@@ -1149,11 +1155,23 @@ function formatearFecha(fecha){
 }
 
 
+  
+function inscribirseSeguro(parametros) {
+
+  // Recuperar los datos originales
+  const datos = JSON.parse(decodeURIComponent(parametros));
+
+  // Enviar los datos a la función de inscripción
+  inscribirse(datos[0], datos[1], datos[2]);
+
+}
+
+
 
 
 function inscribirse(nombre, precioMXN, precioUSD) {
 
-  // LIMPIAR EL NOMBRE DEL CURSO
+  // Normalizar nombre del curso
   const nombreLimpio = String(nombre ?? "")
     .replace(/<br\s*\/?>/gi, " ")
     .replace(/&nbsp;|&#160;|&#xA0;|&#x20;/gi, " ")
@@ -1163,26 +1181,24 @@ function inscribirse(nombre, precioMXN, precioUSD) {
     .replace(/\s+/g, " ")
     .trim();
 
-  // Guardar nombre limpio
   cursoActual = nombreLimpio;
 
-  // Mostrar nombre del curso
   document.getElementById("cursoTitulo").innerText = nombreLimpio;
 
   document.querySelector('input[name="curso"]').value = nombreLimpio;
 
-  // Mostrar precios
   document.getElementById("precioCurso").innerHTML = `
     💰 Precio del curso + IVA<br>
     <b>MXN:</b> $${precioMXN} &nbsp; | &nbsp;
     <b>USD:</b> $${precioUSD}
   `;
 
-  // ABRIR FORMULARIO
+  // Abrir formulario
   document.getElementById("popup").style.display = "flex";
   document.body.classList.add("popup-open");
 
 }
+
 
 
 function cerrarPopup(){
