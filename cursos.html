@@ -1105,28 +1105,33 @@ fetch(API)
 
   loaderCursos.style.display = "none"; // 👈 ocultar loader
 
+
   data.forEach(c => {
+  
+    // Empaquetar los datos de forma segura
+    const parametros = encodeURIComponent(JSON.stringify([
+      c.NOMBRE ?? "",
+      c.PRECIO_MXN ?? "",
+      c.PRECIO_USD ?? ""
+    ]));
+  
     grid.innerHTML += `
       <div class="card">
         <div class="card-body">
           <h3>${c.NOMBRE}</h3>
-
+  
           <p><b>Categoría:</b> ${c.CATEGORIA}</p>
           <p><b>Inicio:</b> ${formatearFecha(c.INICIO)}</p>
           <p><b>Término:</b> ${formatearFecha(c.TERMINO)}</p>
-          <p><b>Duración:</b> ${c["DURACION"]} hrs</p>
-
+          <p><b>Duración:</b> ${c.DURACION} hrs</p>
+  
           <div class="btn-group">
             <a class="btn" href="${c.ENLACE}" target="_blank">
               Ver contenido
             </a>
-
+  
             <button class="btn"
-              onclick="inscribirse(
-                '${c.NOMBRE}',
-                '${c.PRECIO_MXN}',
-                '${c.PRECIO_USD}'
-              )">
+              onclick="inscribirseSeguro('${parametros}')">
               Inscribirse
             </button>
           </div>
@@ -1150,12 +1155,36 @@ function formatearFecha(fecha){
 
 
 
-function inscribirse(nombre, precioMXN, precioUSD){
-  cursoActual = nombre;
+function inscribirseSeguro(parametros) {
 
-  document.getElementById("cursoTitulo").innerText = nombre;
-  document.querySelector('input[name="curso"]').value = nombre;
+  // Recuperar los datos originales
+  const datos = JSON.parse(decodeURIComponent(parametros));
 
+  // Enviar los datos a la función de inscripción
+  inscribirse(datos[0], datos[1], datos[2]);
+
+}
+
+
+
+
+function inscribirse(nombre, precioMXN, precioUSD) {
+
+  // Normalizar nombre del curso
+  const nombreLimpio = String(nombre ?? "")
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/&nbsp;|&#160;|&#xA0;|&#x20;/gi, " ")
+    .replace(/[\r\n\u2028\u2029]+/g, " ")
+    .replace(/[\u200B\u200C\u200D\uFEFF]/g, "")
+    .replace(/\u00A0/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  cursoActual = nombreLimpio;
+
+  document.getElementById("cursoTitulo").innerText = nombreLimpio;
+
+  document.querySelector('input[name="curso"]').value = nombreLimpio;
 
   document.getElementById("precioCurso").innerHTML = `
     💰 Precio del curso + IVA<br>
@@ -1163,10 +1192,12 @@ function inscribirse(nombre, precioMXN, precioUSD){
     <b>USD:</b> $${precioUSD}
   `;
 
+  // Abrir formulario
   document.getElementById("popup").style.display = "flex";
-document.body.classList.add("popup-open");
+  document.body.classList.add("popup-open");
 
 }
+
 
 
 function cerrarPopup(){
