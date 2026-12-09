@@ -1,451 +1,1292 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Estamos trabajando | FIPTRAC</title>
+<meta charset="UTF-8">
+<title>Cursos | FIPTRAC</title>
+  
+<link rel="icon" type="image/png" href="assets/images/icono.png?v=2">
 
-  <link rel="icon" type="image/png" href="assets/images/icono.png?v=2">
-  <link rel="apple-touch-icon" href="assets/images/icono.png">
+<link rel="apple-touch-icon" href="assets/images/icono.png">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" sizes="192x192" href="assets/images/icono.png">
+<link rel="icon" sizes="512x512" href="assets/images/icono.png">
 
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/css/styles.css">
 
-  <link rel="stylesheet" href="assets/css/styles.css">
 
-  <style>
-    :root {
-      --azul: #003A70;
-      --azul-claro: #07569a;
-      --gris: #64748b;
-      --fondo: #f4f7fb;
-    }
+<!-- ============================== STYLES ============================== -->
 
-    * {
-      box-sizing: border-box;
-    }
+<style>
+body{font-family:Montserrat,sans-serif;background:#f4f6f8;margin:0}
+.eventos{max-width:1200px;margin:20px auto 80px;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+.card{background:#fff;border-radius:18px;box-shadow:0 8px 22px rgba(0,0,0,.1);overflow:hidden;text-align:center}
+.card-body{
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  height:100%;               /* 👈 importante */
+}
 
-    body {
-      margin: 0;
-      font-family: 'Montserrat', sans-serif;
-      background: var(--fondo);
-      color: #263445;
-      -webkit-font-smoothing: antialiased;
-    }
+.card h3{
+  color:#003A70;
+  font-size:18px;
+  line-height:1.25;
+  min-height: 145px;          /* 👈 altura reservada */
+  display:flex;              /* 👇 centra vertical */
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  margin:0 0 10px 0;
+}
+.btn{padding:10px 18px;border-radius:10px;background:#003A70;color:#fff;border:none;cursor:pointer}
+.btn:hover{background:#002b55}
+  .btn{
+  text-decoration:none;
+}
 
-    /* NAVBAR */
 
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 999;
-      background: rgba(255,255,255,0.96);
-      transition: transform .28s ease, box-shadow .3s ease;
-    }
 
-    header.scrolled {
-      backdrop-filter: blur(6px);
-      box-shadow: 0 2px 12px rgba(0,0,0,.10);
-    }
+button.btn {
+border: none;
+outline: none;
+appearance: none;
+-webkit-appearance: none;
+background: #003A70;
+color: #fff;
+box-shadow: none;
+}
 
-    header.nav-hide {
-      transform: translateY(-110%);
-    }
+.intro-eventos{
+max-width: 900px;
+margin: 0px auto 50px;
+text-align: center;
+padding: 0px 20px;
+}
 
-    .nav-container {
-      max-width: 1200px;
-      margin: auto;
-      padding: 10px 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
+.intro-eventos h2{
+color:#003A70;
+font-size:28px;
+margin-bottom:-10px;
+}
 
+.intro-eventos p{
+color:#444;
+font-size:16px;
+line-height:1.7;
+margin-bottom:14px;
+}
+
+.intro-eventos .highlights{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:14px;
+margin:22px 0;
+}
+
+.intro-eventos .highlights span{
+background:#f4f6f8;
+padding:10px 16px;
+border-radius:12px;
+font-weight:600;
+color:#003A70;
+font-size:14px;
+}
+
+.intro-eventos .nota{
+font-size:14px;
+color:#666;
+margin-top:10px;
+}
+
+
+/* ================= EVENTOS – HIGHLIGHTS TIPO ENTRENAMIENTOS ================= */
+
+.eventos-highlights{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+gap:30px;
+margin:40px auto 30px;
+max-width:1000px;
+}
+
+.eventos-highlight-item{
+background:#fff;
+padding:26px 22px;
+border-radius:18px;
+box-shadow:0 6px 18px rgba(0,0,0,0.08);
+text-align:center;
+transition:transform .25s ease, box-shadow .25s ease;
+}
+
+.eventos-highlight-item:hover{
+transform:translateY(-6px);
+box-shadow:0 12px 28px rgba(0,0,0,0.14);
+}
+
+.eventos-highlight-item i{
+font-size:32px;
+color:#003A70;
+margin-bottom:12px;
+}
+
+.eventos-highlight-item h4{
+color:#003A70;
+font-size:18px;
+margin-bottom:8px;
+font-weight:700;
+}
+
+.eventos-highlight-item p{
+font-size:14.5px;
+color:#444;
+line-height:1.5;
+}
+
+
+  /*==================  NAVBAR ==================*/
+  /* ===========================
+     HEADER STICKY (compact & scroll)
+     - header.scrolled: fondo semitransparente + compact
+     - header.nav-hide: se oculta al bajar scroll
+  ============================ */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    transition: transform 0.28s ease, padding 0.25s ease, background 0.35s ease, box-shadow 0.35s ease;
+    background: rgba(255,255,255,0.92);
+  }
+
+  /* Cuando el usuario baja lo volvemos más pequeño / con fondo */
+  header.scrolled {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+  }
+
+  /* Cuando el usuario baja rápido ocultamos la barra */
+  header.nav-hide {
+    transform: translateY(-110%);
+  }
+
+  /* Contenedor del nav: aquí se controla el "grosor" de la línea.
+     Cambia padding (ej. 6px, 8px, 12px) para dejar la barra más delgada o gruesa. */
+  .nav-container {
+    max-width:1200px;
+    margin:auto;
+    padding:10px 15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+  }
+
+
+  /* ===========================
+     MENÚ
+  ============================ */
+  .menu {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:30px;
+  }
+  
+  .menu a {
+    text-decoration:none;
+    font-weight:600;
+    color:#003A70;
+    padding:6px 8px;
+    border-radius:8px;
+    transition:background .18s, color .18s;
+  }
+  
+  .menu a:hover {
+    background: rgba(0,58,112,0.06);
+  }
+
+
+  /* ====== HAMBURGER (movil) ====== */
+  .hamburger {
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    cursor:pointer;
+    padding:6px;
+    margin-left:auto; 
+  }
+  
+  .hamburger span {
+    width:28px;
+    height:3px;
+    background:#003A70;
+    border-radius:3px;
+    display:block;
+  }
+
+
+  /* ====== MEDIA QUERY (móvil) ====== */
+  @media(max-width:850px){
     .menu {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 30px;
+      position:absolute;
+      top:100%;
+      right:12px;
+      background:white;
+      width:220px;
+      padding:16px;
+      border-radius:12px;
+      box-shadow:0 8px 26px rgba(0,0,0,0.12);
+      flex-direction:column;
+      gap:12px;
+      opacity:0;
+      pointer-events:none;
+      transform:translateY(-6px);
+      transition:opacity .28s, transform .28s;
     }
-
-    .menu a {
-      text-decoration: none;
-      font-weight: 600;
-      color: var(--azul);
-      padding: 6px 8px;
-      border-radius: 8px;
-      transition: background .18s, color .18s;
+  
+    .menu.show {
+      opacity:1;
+      pointer-events:auto;
+      transform:translateY(0);
     }
-
-    .menu a:hover {
-      background: rgba(0,58,112,.08);
-    }
-
+  
     .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      padding: 6px;
-      margin-left: auto;
-      border: none;
-      background: transparent;
+      display:flex;
     }
+  }
 
-    .hamburger span {
-      width: 28px;
-      height: 3px;
-      background: var(--azul);
-      border-radius: 3px;
-      display: block;
-    }
 
-    @media(max-width:850px) {
-      .menu {
-        position: absolute;
-        top: 100%;
-        right: 12px;
-        background: white;
-        width: 220px;
-        padding: 16px;
-        border-radius: 12px;
-        box-shadow: 0 8px 26px rgba(0,0,0,.12);
-        flex-direction: column;
-        gap: 12px;
-        opacity: 0;
-        pointer-events: none;
-        transform: translateY(-6px);
-        transition: opacity .28s, transform .28s;
-      }
+/*==================  FIN NAVBAR ==================*/
 
-      .menu.show {
-        opacity: 1;
-        pointer-events: auto;
-        transform: translateY(0);
-      }
 
-      .hamburger {
-        display: flex;
-      }
+/*==================  HERO ==================*/
+.hero {
+background: linear-gradient(rgba(0,58,112,0.78), rgba(0,58,112,0.78));
+background-position:center;
+background-size:cover;
+padding:80px 20px 20px; /* alto del hero */
+text-align:center;
+color:#fff;
+position:relative;
+overflow:hidden;
+}
 
-      .nav-container {
-        justify-content: flex-end;
-      }
-    }
+.hero-content {
+max-width:1000px;
+margin:auto;
+min-height:260px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+position:relative;
+}
 
-    /* CONTENIDO PRINCIPAL */
+.fade-item {
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+opacity:0;
+transition:opacity 1.4s ease, transform 0.6s ease;
+font-size:44px;
+font-weight:700;
+line-height:1.05;
+max-width:92%;
+}
 
-    .maintenance {
-      min-height: 82vh;
-      padding: 125px 20px 65px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(0,58,112,.07), transparent 28%),
-        radial-gradient(circle at 85% 80%, rgba(0,100,180,.07), transparent 28%),
-        var(--fondo);
-    }
+.fade-item:not(:has(img)) {
+white-space: normal;
+text-align:center;
+}
 
-    .maintenance-content {
-      max-width: 760px;
-      width: 100%;
-      margin: auto;
-      background: #fff;
-      padding: 55px 45px;
-      border-radius: 24px;
-      box-shadow: 0 15px 45px rgba(0,58,112,.09);
-      border: 1px solid rgba(0,58,112,.07);
-    }
+.fade-item.active {
+opacity:1;
+transform:translateX(-50%) translateY(0);
+}
 
-    /* ILUSTRACIÓN */
+/* Texto del slider (ajústalo con .fade-item .slide-text) */
+.fade-item .slide-text {
+display:block;
+font-size:38px;
+}
+.fade-item p { margin-top:10px; font-size:18px; font-weight:400; color:rgba(255,255,255,0.95); }
 
-    .illustration {
-      width: 145px;
-      height: 145px;
-      margin: 0 auto 28px;
-      border-radius: 50%;
-      background: #eaf3fb;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
+/* ===========================
+    SLIDER: IMÁGENES / CONTROL POR CLASE (TAMAÑOS INDIVIDUALES)
+    - Usa las clases .img-1, .img-2, .img-3, .img-4 en cada <img>
+    - Ajusta width / max-width / height aquí según quieras
+ ============================ */
+.fade-item img {
+display:block;
+width: 320px;      /* valor por defecto si no se especifica clase */
+max-width: 68vw;
+height: auto;
+filter: drop-shadow(0 10px 30px rgba(0,0,0,0.45));
+transition: transform .28s ease;
+}
 
-    .illustration svg {
-      width: 82px;
-      height: 82px;
-      stroke: var(--azul);
-      fill: none;
-      stroke-width: 1.7;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
+/* Tamaños individuales (modifica estos valores libremente) */
+.fade-item img.img-1 { width: 360px; }   /* imagen 1 */
+.fade-item img.img-2 { width: 300px; }   /* imagen 2 */
+.fade-item img.img-3 { width: 420px; }   /* imagen 3 */
+.fade-item img.img-4 { width: 600px; }   /* imagen 4 */
 
-    .sparkle {
-      position: absolute;
-      color: #e6a23c;
-      font-size: 25px;
-      animation: brillo 2s infinite ease-in-out;
-    }
+/* Responsivo: reduce imágenes en móvil */
+@media (max-width:700px){
+.fade-item { font-size:28px; }
+.fade-item img { width:220px; }
+.fade-item img.img-1 { width:240px; }
+.fade-item img.img-2 { width:200px; }
+.fade-item img.img-3 { width:260px; }
+.fade-item img.img-4 { max-width: 83vw; }
+}
+  
 
-    .sparkle.one {
-      top: 15px;
-      right: 12px;
-    }
+  
 
-    .sparkle.two {
-      bottom: 17px;
-      left: 12px;
-      animation-delay: .8s;
-    }
+.popup{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.55);
+backdrop-filter: blur(3px);
+align-items:center;
+justify-content:center;
+z-index:9999;
+}
 
-    @keyframes brillo {
-      0%, 100% { opacity: .45; transform: scale(.85); }
-      50% { opacity: 1; transform: scale(1.15); }
-    }
+.popup-card{
+  background:#fff;
+  width:92%;
+  max-width:520px;
+  max-height:90vh;      /* 👈 nunca sale de pantalla */
+  border-radius:20px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.35);
+  display:flex;
+  flex-direction:column;
+  animation:popupIn .35s ease;
+  position:relative;
+}
 
-    .maintenance h1 {
-      color: var(--azul);
-      font-size: clamp(28px, 5vw, 40px);
-      font-weight: 800;
-      line-height: 1.2;
-      margin: 0 0 18px;
-    }
+.popup-header{
+  padding:26px 26px 14px;
+  border-bottom:1px solid #eee;
+  flex-shrink:0;
+}
 
-    .maintenance h2 {
-      color: #34465a;
-      font-size: 19px;
-      font-weight: 600;
-      margin: 0 0 15px;
-    }
+.popup-content{
+  padding:20px 26px 26px;
+  overflow-y:auto;     /* 👈 scroll aquí */
+  flex:1;
+}
 
-    .maintenance p {
-      color: var(--gris);
-      font-size: 16px;
-      line-height: 1.8;
-      margin: 0 auto 18px;
-      max-width: 590px;
-    }
+  
+body.popup-open{
+  overflow:hidden;
+  height:100vh;
+}
 
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      background: #edf5fc;
-      color: var(--azul);
-      padding: 10px 17px;
-      border-radius: 30px;
-      font-size: 13px;
-      font-weight: 700;
-      margin: 10px 0 25px;
-    }
+  
 
-    .status-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #e6a23c;
-      animation: pulso 1.5s infinite;
-    }
+@keyframes popupIn{
+from{transform:translateY(20px);opacity:0}
+to{transform:translateY(0);opacity:1}
+}
 
-    @keyframes pulso {
-      0% { box-shadow: 0 0 0 0 rgba(230,162,60,.5); }
-      70% { box-shadow: 0 0 0 8px rgba(230,162,60,0); }
-      100% { box-shadow: 0 0 0 0 rgba(230,162,60,0); }
-    }
+.popup h3{
+text-align:center;
+color:#003A70;
+margin-bottom:14px;
+font-size:22px;
+}
 
-    .btn-inicio {
-      display: inline-block;
-      padding: 14px 28px;
-      background: var(--azul);
-      color: white;
-      text-decoration: none;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 700;
-      transition: all .25s ease;
-      margin-top: 8px;
-    }
+.popup input,
+.popup select{
+width:100%;
+padding:12px;
+margin-top:6px;
+border-radius:10px;
+border:1px solid #ccc;
+font-size:14px;
+}
 
-    .btn-inicio:hover {
-      background: var(--azul-claro);
-      transform: translateY(-2px);
-      box-shadow: 0 7px 18px rgba(0,58,112,.2);
-    }
+.popup input:focus,
+.popup select:focus{
+outline:none;
+border-color:#003A70;
+box-shadow:0 0 0 2px rgba(0,58,112,0.12);
+}
 
-    .footer-note {
-      margin-top: 28px !important;
-      font-size: 13px !important;
-      color: #8995a3 !important;
-    }
+  
+[data-uppercase]{
+  text-transform: uppercase;
+}
 
-    /* RESPONSIVE */
+  
+.popup-close{
+  position:absolute;
+  top:16px;
+  right:18px;
+  background:none;
+  border:none;
+  font-size:22px;
+  cursor:pointer;
+}
 
-    @media(max-width:600px) {
-      .maintenance {
-        min-height: 80vh;
-        padding: 110px 15px 45px;
-      }
 
-      .maintenance-content {
-        padding: 38px 22px;
-        border-radius: 18px;
-      }
+.popup button.btn{
+margin-top:18px;
+width:100%;
+padding:12px;
+font-size:16px;
+border-radius:12px;
+}
 
-      .illustration {
-        width: 120px;
-        height: 120px;
-      }
+.popup label{font-size:13px;font-weight:600;margin-top:10px;display:block}
+.popup input,.popup select{
+width:100%;padding:10px;margin-top:6px;
+border-radius:8px;border:1px solid #ccc
+}
 
-      .illustration svg {
-        width: 68px;
-        height: 68px;
-      }
 
-      .maintenance h2 {
-        font-size: 17px;
-      }
+.card{
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 14px 30px rgba(0,0,0,.16);
+}
 
-      .maintenance p {
-        font-size: 14px;
-      }
-    }
-  </style>
+.card-body{
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.card p{
+  margin: auto;
+  color: #333;
+  min-height: 30px;
+}
+
+.btn-group{
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+  padding: 10px 0px 0px 0px;
+}
+
+.btn{
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    background .25s ease;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 18px rgba(0,0,0,.25);
+}
+
+
+#camposFactura {
+    padding: 14px;
+    background: #f4f6f8;
+    border-radius: 10px;
+    border: 1px dashed #ccc;
+    margin: 10px 0px;
+}
+
+#camposDC3{
+  padding:14px;
+  background:#f4f6f8;
+  border-radius:10px;
+  border:1px dashed #ccc;
+}
+
+ .btn.loading {
+  background:#999 !important;
+  cursor:not-allowed;
+  pointer-events:none;
+  transform:none !important;
+  box-shadow:none !important;
+}
+ 
+  
+</style>
 </head>
 
 <body>
 
-  <!-- NAVBAR -->
-  <header class="nav">
-    <div class="nav-container">
 
-      <nav class="menu" id="menu">
-        <a href="index.html">Inicio</a>
-        <a href="cursos.html">Cursos</a>
-        <a href="certificaciones.html">Certificaciones</a>
-        <a href="eventos.html">Eventos</a>
-        <a href="laboratorios.html">Laboratorios</a>
-        <a href="directorio.html">Empresas</a>
-        <a href="contacto.html">Contacto</a>
-      </nav>
+  
 
-      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+<!-- NAVBAR -->
+<header class="nav">
+  <div class="nav-container">
 
+    <!-- Logo clicable: vuelve a index.html 
+<div class="logo">
+<a href="index.html" aria-label="Ir al inicio">
+<img src="assets/images/sin fondo.png" alt="FIPTRAC - logo">
+</a>
+</div>
+    -->
+
+    <!-- Menú (Eventos permanece incluido) -->
+    <nav class="menu" id="menu">
+      <!-- <a href="cursos.html">Cursos</a>        eliminar LOGO (clicable)-->
+      <a href="index.html">Inicio</a>
+      <a href="cursos.html">Cursos</a>
+      <a href="certificaciones.html">Certificaciones</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="laboratorios.html">Laboratorios</a>
+      <a href="directorio.html">Empresas</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+
+    <div class="hamburger" id="hamburger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
     </div>
-  </header>
+  </div>
+</header>
 
-  <!-- MENSAJE DE MANTENIMIENTO -->
-  <main class="maintenance">
 
-    <section class="maintenance-content">
+<!-- HERO / SLIDER -->
+<section class="hero" aria-label="Hero">
+<div class="hero-content">
 
-      <div class="illustration" aria-hidden="true">
+<!-- Cada .fade-item puede ser texto o imagen. 
+        Si contiene <img>, añade además la clase img-1/2/3/4 según corresponda. -->
+<div class="fade-item active" id="fade1">
+<span class="slide-text">✔ Cursos 100 % en español</span>
+</div>
 
-        <svg viewBox="0 0 100 100">
-          <rect x="22" y="25" width="56" height="48" rx="7"/>
-          <path d="M35 40h30"/>
-          <path d="M35 49h20"/>
-          <path d="M35 58h13"/>
-          <path d="M50 73v8"/>
-          <path d="M39 81h22"/>
-          <path d="M68 18l4-7"/>
-          <path d="M79 28l8-2"/>
-        </svg>
+<div class="fade-item" id="fade2">
+<span class="slide-text">✔ Impacto directo en el desempeño profesional</span>
+</div>
 
-        <span class="sparkle one">✦</span>
-        <span class="sparkle two">✧</span>
+<div class="fade-item" id="fade3">
+<span class="slide-text">✔ Enfoque práctico y técnico</span>
+</div>
 
-      </div>
+<div class="fade-item" id="fade4">
+<!-- imagen con clase individual img-4 -->
+<img src="assets/images/sin fondo.png" alt="Logo fondo" class="img-4">
+</div>
 
-      <div class="status">
-        <span class="status-dot"></span>
-        Estamos trabajando en esta sección
-      </div>
+</div>
+</section>
 
-      <h1>¡Estamos preparando algo para ti!</h1>
 
-      <h2>Muy pronto encontrarás novedades aquí.</h2>
+<!-- EVENOTS Y CURSOS -->
+<section class="eventos">
 
-      <p>
-        Actualmente estamos trabajando para mejorar esta sección
-        y ofrecerte una experiencia más completa, práctica y útil.
-      </p>
+<div class="intro-eventos">
+<h1 style="text-align:center;color:#003A70">Formación especializada que marca la diferencia</h1>
 
-      <p>
-        Queremos brindarte contenido y herramientas de calidad,
-        por eso estamos preparando cada detalle.
-        ¡Gracias por tu paciencia y por ser parte de FIPTRAC!
-      </p>
+<p>
+Nuestros <strong>cursos</strong> están diseñados para profesionales
+que buscan <strong>dominar la aplicación real</strong> de los sistemas contra incendio,
+a través de formación técnica especializada que combina teoría sólida
+con práctica intensiva en escenarios reales.
+</p>
 
-      <a href="index.html" class="btn-inicio">
-        Volver al inicio
-      </a>
+<!-- BLOQUE DESTACADO TIPO CURSOS -->
+<div class="eventos-highlights">
 
-      <p class="footer-note">
-        Seguimos trabajando para impulsar tu desarrollo profesional.
-      </p>
+  <div class="eventos-highlight-item">
+    <i class="fa-solid fa-check"></i>
+    <h4>Entrenamiento práctico real</h4>
+    <p>
+      Cada curso combina el
+      <strong>70% de practica y 30%
+      teoria</strong>. Con trabajo directo
+      en equipos reales,
+      simulaciones y escenarios
+      de campo.
+    </p>
+  </div>
 
-    </section>
+  <div class="eventos-highlight-item">
+    <i class="fa-solid fa-tools"></i>
+    <h4>Hands On Training</h4>
+    <p>
+      Somos el <strong>único centro en Latinoamérica</strong>
+      enfocado exclusivamente en la
+      <strong>formación técnica aplicada</strong>,
+      ofreciendo verdaderos programas de Hands On Training.
+    </p>
+  </div>
 
-  </main>
+  <div class="eventos-highlight-item">
+    <i class="fa-solid fa-chart-line"></i>
+    <h4>Reconocimiento oficial</h4>
+    <p>
+      Al finalizar cada curso se otorga una
+      <strong>Constancia DC-3 avalada por la STPS</strong>,
+      y programas seleccionados otorgan
+      <strong>puntos CPD reconocidos por NICET</strong>.
+    </p>
+  </div>
 
-  <!-- FOOTER -->
-  <div id="footer-container"></div>
+</div>
 
-  <script>
-    // MENÚ MÓVIL
-    document.getElementById('hamburger').addEventListener('click', () => {
-      document.getElementById('menu').classList.toggle('show');
-    });
+<!-- FIN BLOQUE -->
 
-    // NAVBAR
-    (function() {
-      const header = document.querySelector('header');
-      let lastScroll = 0;
+<h2>Consulta los cursos programados para el 2027</h2>
+</div>
 
-      window.addEventListener('scroll', () => {
-        const current = window.pageYOffset ||
-                        document.documentElement.scrollTop;
+<div id="loaderCursos" style="
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:1px 20px;
+  font-size:18px;
+  font-weight:600;
+  color:#003A70;
+">
+  ⏳ Cargando cursos disponibles…
+</div>
+  
+<div class="grid" id="grid"></div>
+</section>
 
-        if (current > 30) {
-          header.classList.add('scrolled');
-        } else {
-          header.classList.remove('scrolled');
-        }
 
-        if (current > lastScroll && current > 120) {
-          header.classList.add('nav-hide');
-        } else {
-          header.classList.remove('nav-hide');
-        }
+<!-- STICKY CURSOS -->
+<div id="stickyCursos" style="
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #003A70;
+    color: #fff;
+    font-weight: 600;
+    font-size: 16px;
+    text-align: center;
+    padding: 8px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    z-index: 998;
+    opacity: 0;              /* inicial invisible */
+    transform: translateY(-20px); /* empieza ligeramente arriba */
+    transition: opacity 0.35s ease, transform 0.35s ease;
+">
+  CURSOS
+</div>
 
-        lastScroll = current <= 0 ? 0 : current;
-      }, { passive: true });
-    })();
+  
 
-    // FOOTER
-    fetch("footer.html")
-      .then(response => {
-        if (!response.ok) throw new Error("No se pudo cargar el footer");
-        return response.text();
-      })
-      .then(data => {
-        document.getElementById("footer-container").innerHTML = data;
-      })
-      .catch(() => {
-        console.warn("No fue posible cargar el footer.");
+<!-- POPUP -->
+<div class="popup" id="popup">
+<div class="popup-card">
+
+<button class="popup-close" onclick="cerrarPopup()">✕</button>
+
+<div class="popup-header">
+  <h3 id="cursoTitulo"></h3>
+
+  <div id="precioCurso"
+    style="
+      margin:14px 0;
+      padding:12px;
+      background:#f4f6f8;
+      border-radius:10px;
+      text-align:center;
+      font-size:16px;
+      color:#003A70;
+      font-weight:600;
+    ">
+  </div>
+</div> 
+
+<div class="popup-content">
+  <form id="form" method="POST" onsubmit="return false;">
+
+<input type="hidden" name="curso">
+<input type="hidden" name="factura" value="Sí">
+<input type="hidden" name="dc3" value="Sí">
+
+<label>Nombre completo</label>
+<input name="nombre" data-uppercase required>
+
+<label>Puesto / Cargo</label>
+<input name="puesto_cargo" required>
+
+<label>
+  CURP
+  <span style="font-weight:400;color:#666;font-size:12px">
+    (solo México)
+  </span>
+</label>
+
+<input name="curp" id="curp" maxlength="18" data-uppercase>
+
+
+
+
+
+<label>Correo</label>
+<input 
+  type="email"
+  name="correo"
+  required
+  placeholder="correo@ejemplo.com">
+
+
+<label>Teléfono</label>
+<input
+  name="telefono"
+  inputmode="numeric"
+  pattern="[0-9]{10}"
+  maxlength="10"
+  placeholder="10 dígitos"
+  required>
+
+
+    <!-- ¿Cómo se enteró? -->
+<label>¿Cómo se enteró?</label>
+<select name="vinculacion" required>
+  <option value="">Selecciona una opción</option>
+  <option>Búsqueda Web</option>
+  <option>Correo</option>
+  <option>Facebook</option>
+  <option>Instagram</option>
+  <option>LinkedIn</option>
+  <option>Recomendación</option>
+  <option>Otro</option>
+</select>
+
+<!-- Talla de playera -->
+<label>Talla de playera</label>
+<select name="talla" required>
+  <option value="">Selecciona una talla</option>
+  <option>Chica</option>
+  <option>Mediana</option>
+  <option>Grande</option>
+  <option>Extra Grande</option>
+</select>
+
+<!-- Forma de pago -->
+<label>Forma de pago</label>
+<select name="forma_de_pago" required>
+  <option value="">Selecciona forma de pago</option>
+  <option>
+    Transferencia electrónica de fondos (USD o MXN)
+  </option>
+  <option>
+    EVO Payments (Tarjeta de crédito o débito VISA o MASTERCARD)
+  </option>
+</select>
+
+
+
+<label>País</label>
+<input name="pais" data-uppercase required>
+
+<label>Datos fiscales</label>
+
+<div id="camposFactura" style="margin-top:10px">
+
+  <label>Razón social</label>
+  <input name="razon_social" data-uppercase required>
+
+  <label>RFC</label>
+  <input name="rfc_ruc_rnc" data-uppercase required>
+
+  <label>Domicilio fiscal</label>
+  <input name="domicilio_fiscal" required>
+
+  <label>Código postal</label>
+  <input name="codigo_postal" required>
+
+  <label>Uso del comprobante fiscal</label>
+  <select name="uso_del_comprobante_fiscal" required>
+    <option value="">Selecciona una opción</option>
+    <option>GASTOS EN GENERAL</option>
+    <option>POR DEFINIR</option>
+  </select>
+
+</div>
+
+    
+
+<small style="font-weight:400;color:#666;font-size:12px;">
+  Escriba los nombres solo si aplica
+</small>
+
+<div id="camposDC3" style="margin-top:10px">
+  <label>Representante legal (DC-3)</label>
+  <input name="representante_legal_dc3" data-uppercase>
+
+  <label>Representante de los trabajadores (DC-3)</label>
+  <input name="representante_trabajadores_dc3" data-uppercase>
+</div>
+
+<!-- Servicio de Traslados -->
+<label>Servicio de traslados</label>
+<input type="text" name="traslados" id="trasladosInput" placeholder="Selecciona una opción" readonly required style="cursor:pointer;">
+
+<!-- POPUP DE SELECCIÓN ESTÉTICO -->
+<div id="popupTraslados" style="
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.55);
+    backdrop-filter:blur(3px);
+    align-items:center;
+    justify-content:center;
+    z-index:10000;
+">
+  <div style="
+      background:#fff;
+      border-radius:20px;
+      max-width:500px;
+      width:90%;
+      padding:20px;
+      max-height:80vh;
+      overflow-y:auto;
+      box-shadow:0 20px 50px rgba(0,0,0,0.35);
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+  ">
+    <h3 style="text-align:center; color:#003A70; margin-bottom:14px;">Selecciona el servicio de traslados</h3>
+
+    <small style="font-weight:400;color:#666;font-size:12px;">
+      Este servicio es SIN NINGUN COSTO SIEMPRE Y CUANDO ESTEN DENTRO DE LOS HORARIOS Y DIAS ESTABLECIDOS, en caso de NO coincidir, los traslados corren por cuenta de los participantes.
+    </small>
+
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <button type="button" class="btnOpcion" data-value="A – Traslado completo" style="text-align:left; padding:12px; border-radius:10px; border:1px solid #ccc; background:#f4f6f8; cursor:pointer;">
+        <b>A –</b> Requiero traslados AEROPUERTO AICM-HOTEL-FIPTRAC-AEROPUERTO Y TRASLADOS HOTEL-FIPTRAC-HOTEL <i>*SOLO APLICA EN HOTEL SUGERIDO Y HORARIOS ESTABLECIDOS POR FIPTRAC*</i>
+      </button>
+      <button type="button" class="btnOpcion" data-value="B – Sin traslado" style="text-align:left; padding:12px; border-radius:10px; border:1px solid #ccc; background:#f4f6f8; cursor:pointer;">
+        <b>B –</b> Haré todos los traslados por mi cuenta
+      </button>
+      <button type="button" class="btnOpcion" data-value="C – Traslado hotel–FIPTRAC" style="text-align:left; padding:12px; border-radius:10px; border:1px solid #ccc; background:#f4f6f8; cursor:pointer;">
+        <b>C –</b> Requiero solo traslados Hotel-FIPTRAC Y FIPTRAC-Hotel <i>*SOLO APLICA PARA HUESPEDES EN HOTEL Y HORARIOS ESTABLECIDOS POR FIPTRAC*</i>
+      </button>
+    </div>
+
+    <button type="button" onclick="cerrarPopupTraslados()" style="margin-top:16px; width:100%; padding:12px; border:none; border-radius:12px; background:#003A70; color:#fff; font-weight:600; cursor:pointer;">Cancelar</button>
+  </div>
+</div>
+
+
+
+
+<small style="font-weight:400;color:#666;font-size:12px;">
+  Selecciona el tipo de traslado que necesitas. Las opciones A y B aplican solo en horarios y hoteles establecidos por FIPTRAC.
+</small>
+
+
+
+<button class="btn" type="submit">Enviar inscripción</button>
+
+</form>
+</div>
+</div>
+</div>
+
+
+<!-- ============================== SCRIPTS ============================== -->
+
+
+<!--  HAMBURGER  --> 
+<script>
+// HAMBURGER toggle (movil)
+document.getElementById('hamburger').addEventListener('click', ()=>{
+document.getElementById('menu').classList.toggle('show');
+});
+</script>
+
+
+<!--  NAVBAR  --> 
+<script>
+// HEADER: añadir clase .scrolled + comportamiento "hide on scroll"
+(function(){
+const header = document.querySelector('header');
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+const current = window.pageYOffset || document.documentElement.scrollTop;
+// scrolled style (background + compact)
+if (current > 30) header.classList.add('scrolled');
+else header.classList.remove('scrolled');
+
+// hide/show on scroll direction
+if (current > lastScroll && current > 120) {
+// scrolling down
+header.classList.add('nav-hide');
+} else {
+// scrolling up
+header.classList.remove('nav-hide');
+}
+lastScroll = current <= 0 ? 0 : current; // For Mobile or negative scrolling
+}, { passive: true });
+})();
+</script>
+
+
+<!--  HERO  --> 
+<script>
+// SLIDER / TRANSICIONES
+const items = [
+document.getElementById("fade1"),
+document.getElementById("fade2"),
+document.getElementById("fade3"),
+document.getElementById("fade4")
+];
+
+let index = 0;
+function changeSlide(){
+items.forEach(i => i.classList.remove("active"));
+items[index].classList.add("active");
+index = (index + 1) % items.length;
+}
+// inicia intercambio (puedes cambiar 3500 a otro valor en ms)
+let slideInterval = setInterval(changeSlide, 2500);
+
+// si quieres controlar manualmente (ej. pausar on hover) puedes hacerlo:
+document.querySelector('.hero').addEventListener('mouseenter', ()=> clearInterval(slideInterval));
+document.querySelector('.hero').addEventListener('mouseleave', ()=> slideInterval = setInterval(changeSlide, 2500));
+</script>
+
+
+<script>
+/* ================= Sticky "CURSOS" ================= */
+const intro = document.querySelector(".intro-eventos");
+const sticky = document.getElementById("stickyCursos");
+
+const observer = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) {
+    // intro-eventos ya no se ve → mostrar sticky
+    sticky.style.opacity = "1";
+    sticky.style.transform = "translateY(0)";
+  } else {
+    // intro-eventos visible → ocultar sticky
+    sticky.style.opacity = "0";
+    sticky.style.transform = "translateY(-20px)";
+  }
+}, { threshold: 0 });
+
+observer.observe(intro);
+
+</script>
+
+
+  
+<script>
+/* ================= POPUPS FOOTER ================= */
+function abrirPopup(id){
+  const popup = document.getElementById(id);
+  if(popup) popup.style.display = 'flex';
+}
+
+function cerrarPopup(id){
+  const popup = document.getElementById(id);
+  if(popup) popup.style.display = 'none';
+}
+
+/* Cerrar con click fuera */
+document.addEventListener('click', e => {
+  if(e.target.classList.contains('fiptrac-overlay')){
+    e.target.style.display = 'none';
+  }
+});
+
+/* Cerrar con ESC */
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    document
+      .querySelectorAll('.fiptrac-overlay')
+      .forEach(p => p.style.display = 'none');
+  }
+});
+</script>
+
+<!--  FOOTER  --> 
+<script src="https://kit.fontawesome.com/4ad8a5e1c2.js" crossorigin="anonymous"></script>
+
+<div id="footer-container"></div>
+
+<script>
+fetch("footer.html")
+  .then(response => response.text())
+  .then(data => {
+    const footerContainer = document.getElementById("footer-container");
+    footerContainer.innerHTML = data;
+
+    // Reasignar onclick del botón de cierre del popup
+    const btnCerrar = footerContainer.querySelector(".fiptrac-close");
+    const popup = footerContainer.querySelector(".fiptrac-overlay");
+    if(btnCerrar && popup){
+      btnCerrar.addEventListener("click", ()=>{
+        popup.style.display = "none";
+        popup.setAttribute('aria-hidden','true');
       });
-  </script>
+    }
+  });
+</script>
+
+
+
+
+
+
+  
+  
+<script>
+function validarCorreo(correo){
+  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return regex.test(correo);
+}
+
+function validarTelefono(tel){
+  return /^[0-9]{10}$/.test(tel);
+}
+
+function validarCURP(curp){
+  const regex = /^[A-Z]{4}\d{6}[HM][A-Z]{5}[A-Z0-9]\d$/;
+  return regex.test(curp);
+}
+</script>
+
+
+
+
+
+
+
+  
+<script>
+
+const trasladosInput = document.getElementById("trasladosInput");
+const popupTraslados = document.getElementById("popupTraslados");
+
+// Abrir popup al hacer clic en el input
+trasladosInput.addEventListener("click", () => {
+  popupTraslados.style.display = "flex";
+});
+
+// Cerrar popup
+function cerrarPopupTraslados(){
+  popupTraslados.style.display = "none";
+}
+
+// Seleccionar opción
+document.querySelectorAll("#popupTraslados .btnOpcion").forEach(btn => {
+  btn.addEventListener("click", () => {
+    trasladosInput.value = btn.dataset.value;
+    cerrarPopupTraslados();
+  });
+});
+</script>
+
+
+  
+  
+<script>
+const API = "https://script.google.com/macros/s/AKfycbxlGETrV7hI-4pbjXV6usFYWtm72RCGmLxOgg07_nxhN3hNbx2lpdra3xasB0EUN5AU/exec";
+let cursoActual = "";
+
+const loaderCursos = document.getElementById("loaderCursos");
+
+fetch(API)
+.then(r => r.json())
+.then(data => {
+  const grid = document.getElementById("grid");
+
+  loaderCursos.style.display = "none"; // 👈 ocultar loader
+
+
+  data.forEach(c => {
+  
+    // Empaquetar los datos de forma segura
+    const parametros = encodeURIComponent(JSON.stringify([
+      c.NOMBRE ?? "",
+      c.PRECIO_MXN ?? "",
+      c.PRECIO_USD ?? ""
+    ]));
+  
+    grid.innerHTML += `
+      <div class="card">
+        <div class="card-body">
+          <h3>${c.NOMBRE}</h3>
+  
+          <p><b>Categoría:</b> ${c.CATEGORIA}</p>
+          <p><b>Inicio:</b> ${formatearFecha(c.INICIO)}</p>
+          <p><b>Término:</b> ${formatearFecha(c.TERMINO)}</p>
+          <p><b>Duración:</b> ${c.DURACION} hrs</p>
+  
+          <div class="btn-group">
+            <a class="btn" href="${c.ENLACE}" target="_blank">
+              Ver contenido
+            </a>
+  
+            <button class="btn"
+              onclick="inscribirseSeguro('${parametros}')">
+              Inscribirse
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+});
+
+
+
+function formatearFecha(fecha){
+  if(!fecha) return "";
+  const d = new Date(fecha);
+  return d.toLocaleDateString("es-MX",{
+    day:"2-digit",
+    month:"long",
+    year:"numeric"
+  });
+}
+
+
+
+function inscribirseSeguro(parametros) {
+
+  // Recuperar los datos originales
+  const datos = JSON.parse(decodeURIComponent(parametros));
+
+  // Enviar los datos a la función de inscripción
+  inscribirse(datos[0], datos[1], datos[2]);
+
+}
+
+
+
+
+function inscribirse(nombre, precioMXN, precioUSD) {
+
+  // Normalizar nombre del curso
+  const nombreLimpio = String(nombre ?? "")
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/&nbsp;|&#160;|&#xA0;|&#x20;/gi, " ")
+    .replace(/[\r\n\u2028\u2029]+/g, " ")
+    .replace(/[\u200B\u200C\u200D\uFEFF]/g, "")
+    .replace(/\u00A0/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  cursoActual = nombreLimpio;
+
+  document.getElementById("cursoTitulo").innerText = nombreLimpio;
+
+  document.querySelector('input[name="curso"]').value = nombreLimpio;
+
+  document.getElementById("precioCurso").innerHTML = `
+    💰 Precio del curso + IVA<br>
+    <b>MXN:</b> $${precioMXN} &nbsp; | &nbsp;
+    <b>USD:</b> $${precioUSD}
+  `;
+
+  // Abrir formulario
+  document.getElementById("popup").style.display = "flex";
+  document.body.classList.add("popup-open");
+
+}
+
+
+
+function cerrarPopup(){
+  document.getElementById("popup").style.display="none";
+  document.body.classList.remove("popup-open");
+}
+
+
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const form = e.target;
+
+  if (!form.checkValidity()) {
+  form.reportValidity();
+  return;
+}
+
+  
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  // 🚫 Evitar doble envío
+  if (submitBtn.classList.contains("loading")) return;
+
+  const data = Object.fromEntries(new FormData(form));
+
+  // VALIDACIONES
+  if(!validarCorreo(data.correo)){
+    alert("Correo electrónico no válido");
+    return;
+  }
+
+  if(!validarTelefono(data.telefono)){
+    alert("El teléfono debe tener 10 dígitos");
+    return;
+  }
+
+  if(data.curp){
+    const curp = data.curp.toUpperCase();
+    if(!validarCURP(curp)){
+      alert("CURP no válida (formato incorrecto)");
+      return;
+    }
+    data.curp = curp;
+  }
+
+      if (!data.traslados) {
+  alert("Selecciona el servicio de traslados");
+  return;
+}
+
+  // valores automáticos
+  data.pago = "PENDIENTE";
+  data.factura = data.factura === "Sí" ? "OK" : "";
+
+  // 🔒 BLOQUEAR BOTÓN + MENSAJE
+  submitBtn.classList.add("loading");
+  submitBtn.innerText = "Enviando inscripción…";
+
+  fetch(API,{
+    method:"POST",
+    body:JSON.stringify(data)
+  })
+  .then(r => r.json())
+  .then(() => {
+    alert("Inscripción registrada correctamente");
+    form.reset();
+    cerrarPopup();
+  })
+  .catch(() => {
+    alert("Ocurrió un error, intenta nuevamente");
+  })
+  .finally(() => {
+    // 🔓 REHABILITAR
+    submitBtn.classList.remove("loading");
+    submitBtn.innerText = "Enviar inscripción";
+  });
+});
+
+
+</script>
+
+<script>
+document.querySelectorAll("[data-uppercase]").forEach(input => {
+  input.addEventListener("input", () => {
+    input.value = input.value.toUpperCase();
+  });
+});
+</script>
 
 </body>
 </html>
